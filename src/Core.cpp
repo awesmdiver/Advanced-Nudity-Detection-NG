@@ -731,6 +731,11 @@ bool IsWearingTwoPartObject(RE::Actor* akActor, RE::BGSKeyword* TreatedAs) {
 }
 
 std::vector<RE::TESBoundObject*> GetPlayerWornObjectList() {
+	//Player is not set until Data Loaded, and has no 3D until a game is loaded (e.g. SKSE Menu opened at the Main Menu)
+	if (!Player || !Player->Is3DLoaded()) {
+		return {};
+	}
+
 	const auto PlayerInventory = Player->GetInventory([](RE::TESBoundObject& BoundObject) {return BoundObject.IsArmor(); });
 
 	std::vector<RE::TESBoundObject*> BoundObjectVector;
