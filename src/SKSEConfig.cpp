@@ -55,7 +55,7 @@ void __stdcall RegisterTwoPartObjectMenu::Render() {
 
     if (ImGuiMCP::BeginMenu("Select Keyword")) {
         for (UINT32 Index = 0; Index < FemaleKeywords.size(); ++Index) {
-            if (!IsFlashRiskKeyword(FemaleKeywords[Index]) && ImGuiMCP::MenuItem(FemaleKeywords[Index]->GetFormEditorID())) {
+            if (FemaleKeywords[Index] && !IsFlashRiskKeyword(FemaleKeywords[Index]) &&ImGuiMCP::MenuItem(FemaleKeywords[Index]->GetFormEditorID())) {
                 SelectedKeyword = FemaleKeywords[Index];
 
                 Log("<SKSE Config> [RegisterTwoPartObject] Selected Keyword is: " + GetFormLogData(SelectedKeyword), Logger::Core, Logger::info);
@@ -63,7 +63,7 @@ void __stdcall RegisterTwoPartObjectMenu::Render() {
         }
 
         for (UINT32 Index = 0; Index < MaleKeywords.size(); ++Index) {
-            if (!IsFlashRiskKeyword(MaleKeywords[Index]) && ImGuiMCP::MenuItem(MaleKeywords[Index]->GetFormEditorID())) {
+            if (MaleKeywords[Index] && !IsFlashRiskKeyword(MaleKeywords[Index]) &&ImGuiMCP::MenuItem(MaleKeywords[Index]->GetFormEditorID())) {
                 SelectedKeyword = MaleKeywords[Index];
 
                 Log("<SKSE Config> [RegisterTwoPartObject] Selected Keyword is: " + GetFormLogData(SelectedKeyword), Logger::Core, Logger::info);
